@@ -226,6 +226,60 @@
     overflow: hidden;
   }
 
+  /* Mobile menu header: petrol with the hero's soft blurred sea and gold glows. */
+  .drawer-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-petrol);
+  }
+  .drawer-head::before,
+  .drawer-head::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  .drawer-head::before {
+    inline-size: 220px;
+    block-size: 160px;
+    inset-block-start: -70px;
+    inset-inline-end: -60px;
+    background: var(--color-sea);
+    opacity: 0.9;
+  }
+  .drawer-head::after {
+    inline-size: 160px;
+    block-size: 120px;
+    inset-block-end: -90px;
+    inset-inline-start: 40%;
+    background: var(--color-gold);
+    opacity: 0.35;
+  }
+
+  /*
+   * Mobile menu stagger (DR-4): rows slide in 45 ms apart each time the panel opens, tiles each
+   * time a section opens. `--menu-i` is the row index. Reduced motion shows everything at once.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .drawer[open] .menu-in {
+      animation: menu-in 450ms var(--ease-out-soft) both;
+      animation-delay: calc(var(--menu-i, 0) * 45ms + 120ms);
+    }
+    .drawer [data-open="true"] .menu-tile-in {
+      animation: menu-in 400ms var(--ease-out-soft) both;
+      animation-delay: calc(var(--menu-i, 0) * 40ms + 60ms);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translate3d(18px, 0, 0);
+    }
+  }
+
   /* Scroll reveal (DR-4). The Reveal component toggles data-visible; without JS nothing hides. */
   @media (scripting: enabled) {
     [data-reveal] {

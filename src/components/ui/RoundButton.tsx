@@ -2,8 +2,11 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-/** `brand` matches the loan / calculator icon badges (sea → petrol gradient, soft ring). */
-type RoundTone = "light" | "dark" | "brand";
+/**
+ * `brand` matches the loan / calculator icon badges (sea → petrol gradient, soft ring).
+ * `glass` is a translucent white ring for petrol/ink surfaces (mobile menu header).
+ */
+type RoundTone = "light" | "dark" | "brand" | "glass";
 /** `default` is 52 px (carousel arrows); `md` is 48 px (badges); `sm` is 46 px (header menu toggle); `xs` is 44 px. */
 type RoundSize = "default" | "md" | "sm" | "xs";
 
@@ -19,6 +22,7 @@ const tones: Record<RoundTone, string> = {
   dark: "bg-ink text-white shadow-float hover:bg-petrol",
   brand:
     "bg-linear-to-br from-sea to-petrol text-white shadow-[0_6px_16px_-6px_var(--color-petrol)] ring-4 ring-petrol/8 hover:from-petrol hover:to-ink",
+  glass: "bg-white/10 text-white ring-1 ring-white/30 hover:bg-white/20",
 };
 
 function roundClasses(tone: RoundTone, size: RoundSize, className?: string) {

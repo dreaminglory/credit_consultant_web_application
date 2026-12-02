@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile menu mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Inter+Tight:wght@700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0e1615; --petrol: #0f3b3e; --sea: #2e6b66; --sand: #e9e2d4; --paper: #f5f3ee;
+    --gold: #c59a3d; --muted: #4e5b59; --mist: #cfdad7; --line: rgb(14 22 21 / .12);
+    --viber: #7360f2; --whatsapp: #25d366;
+    --head: "Inter Tight", "Arial Narrow", sans-serif; --body: "Onest", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #d9d4c8; font-family: var(--body); color: var(--ink); padding: 32px 16px 64px; }
+  .intro { max-width: 1680px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+  .intro h1 { font-family: var(--head); font-weight: 800; font-size: 34px; letter-spacing: -.03em; }
+  .intro p { color: var(--muted); max-width: 720px; margin-top: 6px; }
+  .replay { font: 600 15px var(--body); border: 0; border-radius: 999px; padding: 12px 22px; background: var(--ink); color: #fff; cursor: pointer; }
+  .stage { max-width: 1680px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; }
+  figure { display: grid; gap: 14px; justify-items: center; }
+  figcaption { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; max-width: 360px; line-height: 1.6; }
+  figcaption b { display: block; color: var(--ink); font-size: 13px; }
+
+  /* Phone frame */
+  .phone { width: 375px; height: 800px; border-radius: 44px; background: #111; padding: 10px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .5); }
+  .screen { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
+
+  svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  /* ---------- Current (before) ---------- */
+  .old .top { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; }
+  .old ul { list-style: none; padding: 0 8px; flex: 1; }
+  .old .row { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 0 16px; font-weight: 600; font-size: 18px; }
+  .old .sub { display: flex; gap: 12px; align-items: center; min-height: 40px; padding: 0 16px; font-size: 15px; }
+  .old .sub svg { color: var(--sea); }
+  .old .dock { border-top: 1px solid var(--line); padding: 16px; display: grid; gap: 10px; }
+  .old .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .old .pill { border: 1.5px solid var(--ink); border-radius: 999px; min-height: 44px; display: grid; place-items: center; font-weight: 600; font-size: 14px; }
+  .old .cta { background: var(--ink); color: #fff; border-radius: 999px; min-height: 50px; display: grid; place-items: center; font-weight: 600; }
+  .close-old { width: 44px; height: 44px; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px -8px rgb(0 0 0 / .3); display: grid; place-items: center; }
+
+  /* ---------- New ---------- */
+  .hd { position: relative; isolation: isolate; overflow: hidden; background: var(--petrol); color: #fff; padding: 18px 18px 20px; flex-shrink: 0; }
+  .hd::before, .hd::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(40px); }
+  .hd::before { width: 220px; height: 160px; background: var(--sea); right: -60px; top: -70px; opacity: .9; }
+  .hd::after { width: 160px; height: 120px; background: var(--gold); left: 40%; bottom: -90px; opacity: .35; }
+  .hd-row { display: flex; justify-content: space-between; align-items: center; }
+  .wm { display: flex; align-items: center; gap: 10px; }
+  .wm svg { width: 40px; height: 40px; }
+  .wm span { display: grid; font: 800 19px/1.02 var(--head); letter-spacing: -.03em; }
+  .wm span em { font-style: normal; color: var(--gold); }
+  .x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .25); background: rgb(255 255 255 / .08); backdrop-filter: blur(8px); color: #fff; display: grid; place-items: center; }
+  .x svg { width: 22px; height: 22px; }
+  .hd-note { margin-top: 14px; font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mist); display: flex; align-items: center; gap: 8px; }
+  .hd-note::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3fb27f; box-shadow: 0 0 0 4px rgb(63 178 127 / .2); }
+
+  .nav { flex: 1; overflow-y: auto; padding: 6px 18px 14px; list-style: none; scrollbar-width: none; }
+  .nav > li { border-bottom: 1px solid var(--line); }
+  .nav > li:last-child { border-bottom: 0; }
+  .item { display: flex; align-items: center; gap: 14px; min-height: 60px; }
+  .num { font: 500 11px var(--mono); color: var(--gold-d, #8a6a28); letter-spacing: .06em; width: 30px; white-space: nowrap; flex-shrink: 0; }
+  .lbl { font: 800 23px/1 var(--head); letter-spacing: -.035em; flex: 1; }
+  .end { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: var(--sea); transition: transform .25s var(--ease), background .2s; }
+  .item.open .end { transform: rotate(180deg); background: var(--petrol); color: #fff; }
+  .item.current .lbl { color: var(--petrol); }
+  .item.current .num::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-left: 5px; vertical-align: middle; }
+
+  /* Opened section as a frosted card */
+  .card { margin: 0 0 14px; padding: 8px; border-radius: 22px; background: rgb(255 255 255 / .7); border: 1px solid var(--line); box-shadow: 0 10px 30px -20px rgb(14 22 21 / .35); backdrop-filter: blur(10px); }
+  .list a { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 10px; border-radius: 14px; font-weight: 500; font-size: 16px; color: var(--ink); text-decoration: none; }
+  .list a:hover { background: var(--paper); }
+  .list a .go { margin-left: auto; color: var(--muted); opacity: .6; width: 16px; height: 16px; }
+  .badge { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: rgb(46 107 102 / .1); color: var(--sea); flex-shrink: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tile { display: grid; gap: 10px; align-content: start; padding: 12px; min-height: 92px; border-radius: 16px; background: var(--paper); font: 500 14px/1.25 var(--body); color: var(--ink); text-decoration: none; }
+  .all { display: flex; align-items: center; justify-content: space-between; margin: 8px 2px 2px; padding: 0 16px; min-height: 46px; border-radius: 999px; background: var(--sand); font-weight: 600; font-size: 15px; color: var(--petrol); text-decoration: none; }
+  .all svg { width: 18px; height: 18px; }
+
+  /* Person card */
+  .me { margin: 18px 0 4px; display: flex; gap: 14px; align-items: center; padding: 12px; border-radius: 22px; background: var(--sand); }
+  .me img { width: 64px; height: 64px; border-radius: 18px; object-fit: cover; object-position: top; flex-shrink: 0; background: var(--mist); }
+  .me b { display: block; font: 800 17px/1.1 var(--head); letter-spacing: -.02em; }
+  .me small { display: block; font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sea); margin: 4px 0 6px; }
+  .me p { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+  .pending { outline: 1.5px dashed var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+  /* Bottom dock */
+  .dock { flex-shrink: 0; padding: 14px 16px 18px; background: var(--sand); border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .b { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; border-radius: 999px; font: 600 14px var(--body); text-decoration: none; }
+  .b svg { width: 18px; height: 18px; }
+  .b.tel { background: #fff; color: var(--ink); border: 1.5px solid var(--ink); }
+  .b.vb { background: var(--viber); color: #fff; box-shadow: 0 6px 18px -8px var(--viber); }
+  .b.wa { background: var(--whatsapp); color: var(--ink); box-shadow: 0 6px 18px -8px var(--whatsapp); }
+  .b.vb svg, .b.wa svg { stroke: none; fill: currentColor; }
+  .b.cta { background: var(--ink); color: #fff; min-height: 54px; font-size: 16px; justify-content: space-between; padding: 0 8px 0 22px; }
+  .b.cta .arr { width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--ink); display: grid; place-items: center; }
+  .b.shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .35) 50%, transparent 70%); transform: translateX(-120%); animation: shine 2.8s var(--ease) 1.2s infinite; }
+  @keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+
+  /* Entrance stagger */
+  .in { opacity: 0; transform: translateX(18px); animation: rise .45s var(--ease) forwards; animation-delay: calc(var(--d, 0) * 45ms + 120ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .in { animation: none; opacity: 1; transform: none; }
+    .b.shine::after { animation: none; }
+  }
+
+  .notes { max-width: 1100px; margin: 40px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .notes div { background: var(--paper); border-radius: 20px; padding: 18px; font-size: 15px; line-height: 1.45; }
+  .notes h3 { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--sea); margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48"><path fill="#c59a3d" d="M3 43V37H10V31H17V25H24V43Z"/><path fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" d="M28 43V18A8 8 0 0 1 44 18V43"/><circle fill="currentColor" cx="39.5" cy="30" r="1.9"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M6.5 4h3l1.5 4-2 1.5a10 10 0 0 0 5.5 5.5L16 13l4 1.5v3a2 2 0 0 1-2 2A14 14 0 0 1 4.5 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 11.2 12 4.2l8.5 7M16.5 7.4V5h2v4.1M5.5 9.6V20h13V9.6M10 20v-5.2a2 2 0 0 1 4 0V20"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M4.5 8.5h14M15 5l3.5 3.5L15 12M19.5 15.5h-14M9 12l-3.5 3.5L9 19"/></symbol>
+    <symbol id="briefcase" viewBox="0 0 24 24"><path d="M5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18v-8A1.5 1.5 0 0 1 5 8.5zM9 8.5v-2A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5v2M3.5 13.5h7M13.5 13.5h7M10.5 12.2h3v2.6h-3z"/></symbol>
+    <symbol id="wallet" viewBox="0 0 24 24"><path d="M5.5 7.5h12A1.5 1.5 0 0 1 19 9v2M19 15.5V18a1.5 1.5 0 0 1-1.5 1.5h-12a2 2 0 0 1-2-2v-10M3.5 7.5a2 2 0 0 1 2-2h10v2M14.5 11h6v4.5h-6a2.25 2.25 0 0 1 0-4.5zM16.8 13.25h.01"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><path d="M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8.5 4v4M15.5 4v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.8h.01M12 16.8h.01"/></symbol>
+    <symbol id="trendDown" viewBox="0 0 24 24"><path d="M4 7l5.5 5.5 3.5-3.5 7 7M20 11v5h-5"/></symbol>
+    <symbol id="banknote" viewBox="0 0 24 24"><path d="M4.5 7h15A1 1 0 0 1 20.5 8v8a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 12h.01M17 12h.01"/></symbol>
+    <symbol id="coins" viewBox="0 0 24 24"><path d="M12 4.5c3.6 0 6.5 1.1 6.5 2.5S15.6 9.5 12 9.5 5.5 8.4 5.5 7 8.4 4.5 12 4.5zM5.5 7v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V7M5.5 12v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5"/></symbol>
+    <symbol id="percent" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM9 15l6-6M9.5 8.7a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6zM14.5 13.7a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z"/></symbol>
+    <symbol id="receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3zM9 8h6M9 11.5h6M9 15h3.5"/></symbol>
+    <symbol id="landmark" viewBox="0 0 24 24"><path d="M3.5 9.5 12 4.5l8.5 5M5 9.5h14M6.5 9.5V17M10 9.5V17M14 9.5V17M17.5 9.5V17M4 19.5h16"/></symbol>
+    <symbol id="stamp" viewBox="0 0 24 24"><path d="M12 4a2.5 2.5 0 0 0-1.5 4.5l-.5 3.5h4l-.5-3.5A2.5 2.5 0 0 0 12 4zM5 12h14v3.5H5zM6.5 19h11"/></symbol>
+    <symbol id="key" viewBox="0 0 24 24"><path d="M8.5 10.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11.3 11.7 19 4M16 7l2.5 2.5M13.5 9.5l1.8 1.8"/></symbol>
+    <!-- Simplified messenger glyphs (filled): phone handset inside a speech bubble -->
+    <symbol id="viber" viewBox="0 0 24 24"><path d="M12 2.5c-5 0-8.5 2.6-8.5 8 0 3 1 5 2.8 6.3V21l3.3-2.6c.8.1 1.6.2 2.4.2 5 0 8.5-2.6 8.5-8.1s-3.5-8-8.5-8zm3.6 11.7-.8.8c-.4.4-1.6.3-3.3-.8a10.5 10.5 0 0 1-3-3.1c-1-1.6-1-2.7-.6-3.1l.8-.8c.3-.3.8-.3 1 .1l.9 1.4c.2.3.1.7-.1 1l-.4.4c.3.8 1.4 2 2.3 2.4l.4-.4c.3-.3.7-.3 1-.1l1.5.9c.4.2.5.8.3 1.3z"/></symbol>
+    <symbol id="whatsapp" viewBox="0 0 24 24"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zm4.9 13.2c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></symbol>
+  </defs>
+</svg>
+
+<header class="intro">
+  <div>
+    <h1>Phone menu: before and after</h1>
+    <p>Petrol header with the hero gradient, numbered headline rows, opened sections as frosted cards, calculators as a 2-column tile grid, staggered entrance, and a sand action dock with Viber and WhatsApp in their brand colours.</p>
+  </div>
+  <button class="replay" type="button" onclick="replay()">Replay opening animation</button>
+</header>
+
+<div class="stage">
+
+  <!-- BEFORE -->
+  <figure>
+    <div class="phone"><div class="screen old">
+      <div class="top">
+        <div class="wm" style="color:var(--petrol)"><svg><use href="#mark"/></svg><span style="color:var(--ink)">Десислава<em style="color:var(--sea)">Арабаджиева</em></span></div>
+        <div class="close-old"><svg class="i"><use href="#close"/></svg></div>
+      </div>
+      <ul>
+        <li class="row">Кредити <svg class="i"><use href="#chev"/></svg></li>
+        <li class="row">Калкулатори <svg class="i" style="transform:rotate(180deg)"><use href="#chev"/></svg></li>
+        <li class="sub"><svg class="i"><use href="#calendar"/></svg>Месечна вноска</li>
+        <li class="sub"><svg class="i"><use href="#trendDown"/></svg>Спестяване при рефинансиране</li>
+        <li class="sub"><svg class="i"><use href="#banknote"/></svg>Колко мога да изтегля</li>
+        <li class="sub"><svg class="i"><use href="#coins"/></svg>Кредит според вноската</li>
+        <li class="sub"><svg class="i"><use href="#percent"/></svg>Каква лихва плащам</li>
+        <li class="sub"><svg class="i"><use href="#receipt"/></svg>Цена на кредита</li>
+        <li class="sub"><svg class="i"><use href="#landmark"/></svg>Такси при покупка на имот</li>
+        <li class="sub"><svg class="i"><use href="#stamp"/></svg>Нотариални такси при ипотека</li>
+        <li class="sub"><svg class="i"><use href="#key"/></svg>Колко ще ми струва имотът</li>
+        <li class="sub" style="font-weight:600">Всички калкулатори</li>
+        <li class="row">За мен</li>
+        <li class="row">Отзиви</li>
+        <li class="row">Въпроси</li>
+        <li class="row">Контакти</li>
+      </ul>
+      <div class="dock">
+        <div class="three"><span class="pill">Обаждане</span><span class="pill">Viber</span><span class="pill">WhatsApp</span></div>
+        <span class="cta">Безплатна консултация</span>
+      </div>
+    </div></div>
+    <figcaption><b>Now</b>Plain list, grey outline messengers</figcaption>
+  </figure>
+
+  <!-- A: closed + person card -->
+  <figure>
+    <div class="phone"><div class="screen anim">
+      <div class="hd">
+        <div class="hd-row">
+          <div class="wm" style="color:#fff"><svg><use href="#mark"/></svg><span>Десислава<em>Арабаджиева</em></span></div>
+          <div class="x"><svg class="i"><use href="#close"/></svg></div>
+        </div>
+        <div class="hd-note">Кредитен консултант · CreditMall</div>
+      </div>
+      <ul class="nav">
+        <li class="in" style="--d:0"><div class="item"><span class="num">01</span><span class="lbl">Кредити</span><span class="end"><svg class="i"><use href="#chev"/></svg></span></div></li>
+        <li class="in" style="--d:1"><div class="item"><span class="num">02</span><span class="lbl">Калкулатори</span><span class="end"><svg class="i"><use href="#chev"/></svg></span></div></li>
+        <li class="in" style="--d:2"><div class="item current"><span class="num">03</span><span class="lbl">За мен</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:3"><div class="item"><span class="num">04</span><span class="lbl">Отзиви</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:4"><div class="item"><span class="num">05</span><span class="lbl">Въпроси</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:5"><div class="item"><span class="num">06</span><span class="lbl">Контакти</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+      </ul>
+      <div class="dock">
+        <div class="three">
+          <a class="b tel"><svg class="i"><use href="#phone"/></svg>Обаждане</a>
+          <a class="b vb shine"><svg><use href="#viber"/></svg>Viber</a>
+          <a class="b wa shine"><svg><use href="#whatsapp"/></svg>WhatsApp</a>
+        </div>
+        <a class="b cta shine">Безплатна консултация <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div></div>
+    <figcaption><b>A · Menu opened</b>Numbered headline rows, gold dot on the current page</figcaption>
+  </figure>
+
+  <!-- B: loans open -->
+  <figure>
+    <div class="phone"><div class="screen anim">
+      <div class="hd">
+        <div class="hd-row">
+          <div class="wm" style="color:#fff"><svg><use href="#mark"/></svg><span>Десислава<em>Арабаджиева</em></span></div>
+          <div class="x"><svg class="i"><use href="#close"/></svg></div>
+        </div>
+        <div class="hd-note">Кредитен консултант · CreditMall</div>
+      </div>
+      <ul class="nav">
+        <li class="in" style="--d:0;border:0"><div class="item open"><span class="num">01</span><span class="lbl">Кредити</span><span class="end"><svg class="i"><use href="#chev"/></svg></span></div>
+          <div class="card list">
+            <a class="in" style="--d:1"><span class="badge"><svg class="i"><use href="#home"/></svg></span>Ипотечни кредити<svg class="i go"><use href="#arrow"/></svg></a>
+            <a class="in" style="--d:2"><span class="badge"><svg class="i"><use href="#refresh"/></svg></span>Рефинансиране<svg class="i go"><use href="#arrow"/></svg></a>
+            <a class="in" style="--d:3"><span class="badge"><svg class="i"><use href="#briefcase"/></svg></span>Бизнес кредити<svg class="i go"><use href="#arrow"/></svg></a>
+            <a class="in" style="--d:4"><span class="badge"><svg class="i"><use href="#wallet"/></svg></span>Потребителски кредити<svg class="i go"><use href="#arrow"/></svg></a>
+            <a class="all in" style="--d:5">Всички кредити <svg class="i"><use href="#arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="in" style="--d:6"><div class="item"><span class="num">02</span><span class="lbl">Калкулатори</span><span class="end"><svg class="i"><use href="#chev"/></svg></span></div></li>
+        <li class="in" style="--d:7"><div class="item"><span class="num">03</span><span class="lbl">За мен</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:8"><div class="item"><span class="num">04</span><span class="lbl">Отзиви</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:9"><div class="item"><span class="num">05</span><span class="lbl">Въпроси</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:10"><div class="item"><span class="num">06</span><span class="lbl">Контакти</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+      </ul>
+      <div class="dock">
+        <div class="three">
+          <a class="b tel"><svg class="i"><use href="#phone"/></svg>Обаждане</a>
+          <a class="b vb shine"><svg><use href="#viber"/></svg>Viber</a>
+          <a class="b wa shine"><svg><use href="#whatsapp"/></svg>WhatsApp</a>
+        </div>
+        <a class="b cta shine">Безплатна консултация <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div></div>
+    <figcaption><b>B · Кредити opened</b>Frosted card, icon badges, “all” as a sand pill</figcaption>
+  </figure>
+
+  <!-- C: calculators grid -->
+  <figure>
+    <div class="phone"><div class="screen anim">
+      <div class="hd">
+        <div class="hd-row">
+          <div class="wm" style="color:#fff"><svg><use href="#mark"/></svg><span>Десислава<em>Арабаджиева</em></span></div>
+          <div class="x"><svg class="i"><use href="#close"/></svg></div>
+        </div>
+        <div class="hd-note">Кредитен консултант · CreditMall</div>
+      </div>
+      <ul class="nav">
+        <li class="in" style="--d:0"><div class="item"><span class="num">01</span><span class="lbl">Кредити</span><span class="end"><svg class="i"><use href="#chev"/></svg></span></div></li>
+        <li class="in" style="--d:1;border:0"><div class="item open current"><span class="num">02</span><span class="lbl">Калкулатори</span><span class="end"><svg class="i"><use href="#chev"/></svg></span></div>
+          <div class="card">
+            <div class="grid2">
+              <a class="tile in" style="--d:2"><span class="badge"><svg class="i"><use href="#calendar"/></svg></span>Месечна вноска</a>
+              <a class="tile in" style="--d:2"><span class="badge"><svg class="i"><use href="#trendDown"/></svg></span>Спестяване при рефинансиране</a>
+              <a class="tile in" style="--d:3"><span class="badge"><svg class="i"><use href="#banknote"/></svg></span>Колко мога да изтегля</a>
+              <a class="tile in" style="--d:3"><span class="badge"><svg class="i"><use href="#coins"/></svg></span>Кредит според вноската</a>
+              <a class="tile in" style="--d:4"><span class="badge"><svg class="i"><use href="#percent"/></svg></span>Каква лихва плащам</a>
+              <a class="tile in" style="--d:4"><span class="badge"><svg class="i"><use href="#receipt"/></svg></span>Цена на кредита</a>
+              <a class="tile in" style="--d:5"><span class="badge"><svg class="i"><use href="#landmark"/></svg></span>Такси при покупка на имот</a>
+              <a class="tile in" style="--d:5"><span class="badge"><svg class="i"><use href="#stamp"/></svg></span>Нотариални такси при ипотека</a>
+              <a class="tile in" style="--d:6"><span class="badge"><svg class="i"><use href="#key"/></svg></span>Колко ще ми струва имотът</a>
+              <a class="tile in" style="--d:6;background:var(--petrol);color:#fff;align-content:space-between"><span class="badge" style="background:rgb(255 255 255 / .12);color:var(--gold)"><svg class="i"><use href="#arrow"/></svg></span>Всички калкулатори</a>
+            </div>
+          </div>
+        </li>
+        <li class="in" style="--d:7"><div class="item"><span class="num">03</span><span class="lbl">За мен</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:8"><div class="item"><span class="num">04</span><span class="lbl">Отзиви</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:9"><div class="item"><span class="num">05</span><span class="lbl">Въпроси</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+        <li class="in" style="--d:10"><div class="item"><span class="num">06</span><span class="lbl">Контакти</span><span class="end"><svg class="i"><use href="#arrow"/></svg></span></div></li>
+      </ul>
+      <div class="dock">
+        <div class="three">
+          <a class="b tel"><svg class="i"><use href="#phone"/></svg>Обаждане</a>
+          <a class="b vb shine"><svg><use href="#viber"/></svg>Viber</a>
+          <a class="b wa shine"><svg><use href="#whatsapp"/></svg>WhatsApp</a>
+        </div>
+        <a class="b cta shine">Безплатна консултация <span class="arr"><svg class="i"><use href="#arrow"/></svg></span></a>
+      </div>
+    </div></div>
+    <figcaption><b>C · Калкулатори opened</b>2-column tile grid: 9 tools in half the height, “all” as a petrol tile</figcaption>
+  </figure>
+
+</div>
+
+<section class="notes">
+  <div><h3>Messenger buttons</h3>Same <code>viber</code> / <code>whatsapp</code> variants as the rest of the site. WhatsApp keeps ink text for AA contrast. The glyphs here are simplified stand-ins; the build would add proper icons.</div>
+  <div><h3>Motion</h3>Rows slide in 45 ms apart, accordions rotate the chevron into a petrol disc. With reduced motion everything appears instantly and the shine stops.</div>
+</section>
+
+<script>
+  function replay() {
+    document.querySelectorAll(".anim .in").forEach((el) => {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+  }
+</script>
+</body>
+</html>
