@@ -8,7 +8,7 @@ import { nearestIndex, wrapIndex } from "@/lib/carousel";
 import { useMediaQuery } from "@/lib/useMediaQuery";
 
 /** Time each slide stays before the slow auto-advance moves on (FR-25). */
-const INTERVAL_MS = 7000;
+const INTERVAL_MS = 3000;
 
 /** Scrolls slide `index` to the snap position of the track, respecting its scroll padding. */
 function scrollToSlide(track: HTMLElement, index: number, smooth: boolean) {

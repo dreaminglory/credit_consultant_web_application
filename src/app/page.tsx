@@ -35,16 +35,17 @@ export default function HomePage() {
       <HomeHero />
       <PromiseStrip />
       <LoanCards id="krediti" />
+      {/* Calculators right after the loans: the most engaging block, high on the page. */}
+      <CalculatorHub tone="sand" />
       <AboutMe />
       <WhySplit />
-      <ProcessTimeline />
+      <ProcessTimeline blendTop />
       <BankLogos />
       <Testimonials />
       <Coverage />
       <CtaBand />
-      <CalculatorHub />
       <Faq />
-      <ConsultationSection />
+      <ConsultationSection showContacts={false} />
       <ContactStrip />
     </>
   );

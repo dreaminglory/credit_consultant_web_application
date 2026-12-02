@@ -2,22 +2,31 @@ import Link from "next/link";
 import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
-type RoundTone = "light" | "dark";
-/** `default` is 52 px (carousel arrows); `sm` is 46 px (header menu toggle); `xs` is 44 px. */
-type RoundSize = "default" | "sm" | "xs";
+/** `brand` matches the loan / calculator icon badges (sea → petrol gradient, soft ring). */
+type RoundTone = "light" | "dark" | "brand";
+/** `default` is 52 px (carousel arrows); `md` is 48 px (badges); `sm` is 46 px (header menu toggle); `xs` is 44 px. */
+type RoundSize = "default" | "md" | "sm" | "xs";
 
 const sizes: Record<RoundSize, string> = {
   default: "size-[52px]",
+  md: "size-12",
   sm: "size-[46px]",
   xs: "size-11",
 };
 
+const tones: Record<RoundTone, string> = {
+  light: "bg-white text-ink shadow-float hover:bg-sand",
+  dark: "bg-ink text-white shadow-float hover:bg-petrol",
+  brand:
+    "bg-linear-to-br from-sea to-petrol text-white shadow-[0_6px_16px_-6px_var(--color-petrol)] ring-4 ring-petrol/8 hover:from-petrol hover:to-ink",
+};
+
 function roundClasses(tone: RoundTone, size: RoundSize, className?: string) {
   return cn(
-    "grid shrink-0 cursor-pointer place-items-center rounded-full text-xl no-underline shadow-float",
+    "grid shrink-0 cursor-pointer place-items-center rounded-full text-xl no-underline",
     sizes[size],
     "transition-[transform,background-color] duration-150 ease-out-soft hover:-translate-y-px",
-    tone === "light" ? "bg-white text-ink hover:bg-sand" : "bg-ink text-white hover:bg-petrol",
+    tones[tone],
     className,
   );
 }

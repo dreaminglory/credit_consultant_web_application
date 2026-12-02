@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   useId,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -17,6 +18,7 @@ import { Button, ButtonArrow } from "@/components/ui/Button";
 import { ChoicePills } from "@/components/ui/ChoicePills";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/Field";
 import { Icon } from "@/components/ui/Icon";
+import { HANDOFF_EVENT, HANDOFF_KEY, parseHandoff, type Handoff } from "@/lib/calc/handoff";
 import { cn } from "@/lib/cn";
 import { ATTRIBUTION_KEY, readStoredSource } from "@/lib/lead/attribution";
 import type { LeadErrorCode, LeadResponse } from "@/lib/lead/handleLead";
@@ -82,6 +84,34 @@ const DETAILS: LeadField[] = ["city", "amount", "time", "email", "notes"];
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const noSubscribe = () => () => {};
+
+/** Raw calculator hand-off from sessionStorage; updates when a calculator on this page stores one. */
+function useHandoff(): Handoff | null {
+  const raw = useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener(HANDOFF_EVENT, onChange);
+      return () => window.removeEventListener(HANDOFF_EVENT, onChange);
+    },
+    () => {
+      try {
+        return sessionStorage.getItem(HANDOFF_KEY);
+      } catch {
+        return null;
+      }
+    },
+    () => null,
+  );
+  return useMemo(() => parseHandoff(raw), [raw]);
+}
+
+function clearHandoff() {
+  try {
+    sessionStorage.removeItem(HANDOFF_KEY);
+  } catch {
+    // Storage blocked: nothing was stored.
+  }
+  window.dispatchEvent(new Event(HANDOFF_EVENT));
+}
 /** Product from `?produkt=…`; `null` on the server so the static HTML stays neutral. */
 function useUrlProduct(enabled: boolean): LeadProduct | null {
   return useSyncExternalStore(
@@ -141,8 +171,26 @@ export function LeadForm({ variant, defaultProduct, productFromUrl, fallback }: 
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [detailsOpen, setDetailsOpen] = useState(variant === "full");
-  // A visitor's own choice wins over the product from the link (FR-7).
-  const values: Values = { ...input, product: input.product || urlProduct || "" };
+  const handoff = useHandoff();
+  // Once the visitor edits the amount, an empty field stays empty (no refill from the calculator).
+  const [amountEdited, setAmountEdited] = useState(false);
+  // A visitor's own choice wins over the calculator and the product from the link (FR-7).
+  const values: Values = {
+    ...input,
+    product: input.product || handoff?.product || urlProduct || "",
+    amount: amountEdited ? input.amount : input.amount || handoff?.amount || "",
+  };
+
+  /** Removes the calculator context and the values it filled in (unless the visitor changed them). */
+  const removeHandoff = () => {
+    if (!handoff) return;
+    setValues((prev) => ({
+      ...prev,
+      product: prev.product === handoff.product ? "" : prev.product,
+      amount: prev.amount === handoff.amount ? "" : prev.amount,
+    }));
+    clearHandoff();
+  };
 
   /** Focuses the first invalid field after the errors (and maybe the expander) are rendered. */
   const focusFirstError = (found: Errors) => {
@@ -181,6 +229,7 @@ export function LeadForm({ variant, defaultProduct, productFromUrl, fallback }: 
     });
 
   const update = <K extends keyof Values>(field: K, value: Values[K]) => {
+    if (field === "amount") setAmountEdited(true);
     const next = { ...values, [field]: value };
     setValues(next);
     if (errors[field]) check(field, next);
@@ -214,6 +263,13 @@ export function LeadForm({ variant, defaultProduct, productFromUrl, fallback }: 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...request(values),
+          // The calculation goes first in the notes, within the notes limit (1000).
+          notes: handoff
+            ? `${leadForm.handoffNotes} ${handoff.summary}${values.notes ? `\n\n${values.notes}` : ""}`.slice(
+                0,
+                1000,
+              )
+            : values.notes,
           website: honeypot.current?.value ?? "",
           turnstileToken: token ?? undefined,
           source: { ...stored, page: window.location.pathname },
@@ -221,6 +277,7 @@ export function LeadForm({ variant, defaultProduct, productFromUrl, fallback }: 
       });
       const result = (await response.json().catch(() => null)) as LeadResponse | null;
       if (result?.ok) {
+        clearHandoff();
         router.push(site.lead.thanksHref);
         return;
       }
@@ -332,6 +389,27 @@ export function LeadForm({ variant, defaultProduct, productFromUrl, fallback }: 
       aria-busy={sending}
     >
       <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+        {handoff && (
+          <div
+            role="status"
+            className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 rounded-field border border-current/20 px-4 py-3 sm:col-span-2"
+          >
+            <div className="min-w-0">
+              <p className="font-mono text-xs font-medium tracking-[0.05em] uppercase opacity-75">
+                {leadForm.handoff}
+              </p>
+              <p className="mt-1 font-semibold">{handoff.summary}</p>
+              <p className="mt-0.5 text-sm opacity-75">{leadForm.handoffHint}</p>
+            </div>
+            <button
+              type="button"
+              onClick={removeHandoff}
+              className="min-h-11 text-sm font-semibold underline underline-offset-4 hover:no-underline"
+            >
+              {leadForm.handoffRemove}
+            </button>
+          </div>
+        )}
         {product}
         <TextField
           id={id("name")}

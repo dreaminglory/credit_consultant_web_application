@@ -13,6 +13,7 @@ import { SelectField } from "@/components/ui/Field";
 import { Label } from "@/components/ui/Label";
 import { Mesh } from "@/components/ui/Mesh";
 import { NumberField } from "@/components/ui/NumberField";
+import { buildHandoff, HANDOFF_EVENT, HANDOFF_KEY } from "@/lib/calc/handoff";
 import { clamp, formatInput, parseNumber } from "@/lib/calc/input";
 import { cn } from "@/lib/cn";
 import { calculatorOutput, type CalculatorValues } from "./results";
@@ -63,6 +64,20 @@ export function Calculator({ slug, ctaHref, className }: CalculatorProps) {
   );
 
   const output = calculatorOutput(slug, values);
+
+  /** Passes what was calculated to the consultation form (sessionStorage, never the URL). */
+  function handOff() {
+    const handoff = buildHandoff(slug, copy.fields, values, {
+      label: copy.headline,
+      value: output.headline,
+    });
+    try {
+      sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(handoff));
+    } catch {
+      // Storage blocked: the link still works, the form just starts empty.
+    }
+    window.dispatchEvent(new Event(HANDOFF_EVENT));
+  }
 
   function choosePreset(key: string, id: string, presets: FieldPresets) {
     setPresetIds((prev) => ({ ...prev, [key]: id }));
@@ -186,7 +201,7 @@ export function Calculator({ slug, ctaHref, className }: CalculatorProps) {
             {output.note}
           </p>
         )}
-        <ButtonLink href={ctaHref} variant="gold" className="self-start">
+        <ButtonLink href={ctaHref} variant="gold" className="self-start" onClick={handOff}>
           {copy.cta} <ButtonArrow />
         </ButtonLink>
         <p className="text-[13px] leading-normal text-haze">{copy.disclaimer}</p>

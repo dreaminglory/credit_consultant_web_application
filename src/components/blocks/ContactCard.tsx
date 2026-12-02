@@ -4,6 +4,7 @@ import { contactPage, mapCopy } from "@/content/contact";
 import { ContactActions } from "@/components/blocks/ContactActions";
 import { ContactFacts } from "@/components/blocks/ContactFacts";
 import { MapEmbed } from "@/components/blocks/MapEmbed";
+import { AvailabilityStatus } from "@/components/ui/AvailabilityStatus";
 import { Container } from "@/components/ui/Container";
 import { PlaceholderBox } from "@/components/ui/Placeholder";
 import { Section } from "@/components/ui/Section";
@@ -26,7 +27,8 @@ export function ContactCard() {
             titleClassName="text-[clamp(28px,3vw,40px)]"
           />
           <ContactFacts className="mt-8 sm:grid-cols-2 lg:grid-cols-1" />
-          <ContactActions variant="dark" className="mt-8" />
+          <AvailabilityStatus className="mt-8" />
+          <ContactActions variant="dark" className="mt-4" />
           {links && (
             <a
               href={links.open}

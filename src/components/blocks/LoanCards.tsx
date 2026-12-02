@@ -45,23 +45,17 @@ export function LoanCards({
                 <GlassCard className="group relative flex h-full min-h-[250px] flex-col gap-3.5 bg-white/85 p-7 transition-[translate,box-shadow] duration-250 ease-out-soft focus-within:-translate-y-1 hover:-translate-y-1 hover:shadow-float md:p-8">
                   <div className="flex items-center justify-between gap-4">
                     <Label className="text-muted opacity-100">{loanTags[loan.slug]}</Label>
-                    <span className="grid size-11 place-items-center rounded-full bg-petrol text-white">
-                      <Icon name={loanIcons[loan.slug]} />
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-linear-to-br from-sea to-petrol text-white shadow-[0_6px_16px_-6px_var(--color-petrol)] ring-4 ring-petrol/8 transition-transform duration-250 ease-out-soft group-hover:-rotate-6 group-hover:scale-105">
+                      <Icon name={loanIcons[loan.slug]} className="size-6" />
                     </span>
                   </div>
                   <h3>{loan.name}</h3>
                   <p className="max-w-[46ch] text-muted">{loan.summary}</p>
                   <Link
                     href={`/krediti/${loan.slug}`}
-                    className="mt-auto flex items-center justify-between gap-4 pt-3 font-semibold no-underline after:absolute after:inset-0 after:rounded-card after:content-['']"
+                    className="mt-auto self-start pt-3 font-semibold underline-offset-4 no-underline group-hover:underline after:absolute after:inset-0 after:rounded-card after:content-['']"
                   >
                     Научете повече
-                    <span
-                      aria-hidden="true"
-                      className="grid size-11 place-items-center rounded-full bg-ink text-lg text-white transition-transform duration-150 ease-out-soft group-hover:translate-x-0.5"
-                    >
-                      →
-                    </span>
                   </Link>
                 </GlassCard>
               </Reveal>

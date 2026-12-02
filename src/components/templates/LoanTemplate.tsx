@@ -11,7 +11,7 @@ import { LoanDetails } from "@/components/blocks/LoanDetails";
 import { PageHero } from "@/components/blocks/PageHero";
 import { ProcessTimeline } from "@/components/blocks/ProcessTimeline";
 import { Testimonials } from "@/components/blocks/Testimonials";
-import { ButtonArrow, ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -42,7 +42,7 @@ export function LoanTemplate({ slug }: { slug: LoanSlug }) {
         facts={copy.keyFacts}
       >
         <ButtonLink href={formHref} variant="dark" className="enter mt-8">
-          {loanPage.heroCta} <ButtonArrow />
+          {loanPage.heroCta}
         </ButtonLink>
       </PageHero>
 

@@ -7,7 +7,7 @@ import { site } from "@/config/site";
  */
 
 export const hero = {
-  title: "Експертът до вас прави разликата.",
+  title: "Експертът до вас прави разликата",
   lead: "Ипотечни кредити, рефинансиране, бизнес и потребителски кредити. Сравнявам банките, подготвям документите и съм до вас на всяка стъпка. Експертен съвет днес — финансова свобода утре.",
   primaryCta: { label: site.consultation.label, href: "/#konsultacia" },
   secondaryCta: { label: "Изчислете вноската", href: "/#kalkulatori" },

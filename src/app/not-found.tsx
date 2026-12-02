@@ -3,7 +3,7 @@ import Link from "next/link";
 import { site } from "@/config/site";
 import { CtaBand } from "@/components/blocks/CtaBand";
 import { PageHero } from "@/components/blocks/PageHero";
-import { ButtonArrow, ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Section } from "@/components/ui/Section";
@@ -25,9 +25,7 @@ export default function NotFound() {
         intro={notFoundPage.intro}
       >
         <div className="enter mt-8 flex flex-wrap gap-3">
-          <ButtonLink href={site.consultation.href}>
-            {site.consultation.label} <ButtonArrow />
-          </ButtonLink>
+          <ButtonLink href={site.consultation.href}>{site.consultation.label}</ButtonLink>
           <ButtonLink href="/" variant="line">
             {notFoundPage.home}
           </ButtonLink>

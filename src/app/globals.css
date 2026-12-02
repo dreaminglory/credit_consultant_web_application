@@ -22,6 +22,16 @@
   --color-sage: #9db7b0;
   --color-line: rgb(14 22 21 / 0.12);
   --color-line-dark: rgb(255 255 255 / 0.14);
+  /* Messenger brand colours for the Viber / WhatsApp buttons only. */
+  --color-viber: #7360f2;
+  --color-viber-deep: #5b46e0;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-bright: #3ee07a;
+  /* "Online now" dot next to the contact buttons (1b); a dot only, never text. */
+  --color-online: #3fb27f;
+  /* Seasonal decoration only (Christmas hat), never for UI. */
+  --color-festive: #b4232a;
+  --color-festive-deep: #7d1519;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -377,6 +387,42 @@
     from {
       opacity: 0;
       transform: translate3d(0, 16px, 0);
+    }
+  }
+  /* Light sweep across a button on hover / keyboard focus (Viber, WhatsApp). */
+  .btn-shine {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.4) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 600ms var(--ease-out-soft);
+  }
+  .btn-shine:hover::after,
+  .btn-shine:focus-visible::after {
+    transform: translateX(120%);
+  }
+
+  /* Seasonal hat on the hero portrait: drops onto the corner; reduced motion removes it. */
+  .hat-in {
+    animation: hat-in 600ms var(--ease-out-soft) 500ms both;
+    transform-origin: 20% 90%;
+  }
+  @keyframes hat-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, -18px, 0) rotate(-10deg);
     }
   }
   .consent-dialog::backdrop {

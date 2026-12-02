@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site, type CalculatorSlug } from "@/config/site";
+import { calculatorIcons } from "@/components/layout/menuIcons";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Icon } from "@/components/ui/Icon";
@@ -41,28 +42,23 @@ export function RelatedCalculators({
               <Reveal delay={(index % 3) * 80} className="h-full">
                 {calc.available ? (
                   <GlassCard className="group relative flex h-full flex-col gap-3 bg-white/85 p-6 transition-[translate,box-shadow] duration-250 ease-out-soft focus-within:-translate-y-1 hover:-translate-y-1 hover:shadow-float">
-                    <span className="grid size-11 place-items-center rounded-full bg-petrol text-white">
-                      <Icon name="calculator" />
+                    {/* Same badge as the loan cards (LoanCards). */}
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-linear-to-br from-sea to-petrol text-white shadow-[0_6px_16px_-6px_var(--color-petrol)] ring-4 ring-petrol/8 transition-transform duration-250 ease-out-soft group-hover:-rotate-6 group-hover:scale-105">
+                      <Icon name={calculatorIcons[calc.slug]} className="size-6" />
                     </span>
                     <h3 className="text-[22px]">{calc.name}</h3>
                     <p className="text-muted">{calc.hint}</p>
                     <Link
                       href={`/kalkulatori/${calc.slug}`}
-                      className="mt-auto flex items-center justify-between gap-4 pt-2 font-semibold no-underline after:absolute after:inset-0 after:rounded-card after:content-['']"
+                      className="mt-auto self-start pt-2 font-semibold underline-offset-4 no-underline group-hover:underline after:absolute after:inset-0 after:rounded-card after:content-['']"
                     >
                       Изчислете
-                      <span
-                        aria-hidden="true"
-                        className="grid size-10 place-items-center rounded-full bg-ink text-white transition-transform duration-150 ease-out-soft group-hover:translate-x-0.5"
-                      >
-                        →
-                      </span>
                     </Link>
                   </GlassCard>
                 ) : (
                   <div className="flex h-full flex-col gap-3 rounded-card border border-dashed border-muted/40 p-6 text-muted">
-                    <span className="grid size-11 place-items-center rounded-full bg-ink/5">
-                      <Icon name="calculator" />
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink/5">
+                      <Icon name={calculatorIcons[calc.slug]} className="size-6" />
                     </span>
                     <h3 className="text-[22px]">{calc.name}</h3>
                     <p>{calc.hint}</p>

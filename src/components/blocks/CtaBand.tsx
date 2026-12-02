@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 import { cta } from "@/content/home";
 import { leadSection } from "@/content/lead";
 import { ContactActions } from "@/components/blocks/ContactActions";
-import { ButtonArrow, buttonClasses } from "@/components/ui/Button";
+import { buttonClasses } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Label } from "@/components/ui/Label";
 import { Mesh } from "@/components/ui/Mesh";
@@ -37,7 +37,7 @@ export function CtaBand({ href }: { href?: string }) {
               href={href ?? `${site.consultation.href}#${leadSection.formAnchor}`}
               className={buttonClasses("gold", "justify-self-start")}
             >
-              {site.consultation.label} <ButtonArrow />
+              {site.consultation.label}
             </Link>
             <ContactActions variant="line-light" />
           </div>

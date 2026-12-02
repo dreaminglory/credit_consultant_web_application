@@ -7,7 +7,7 @@ import { LoanCards } from "@/components/blocks/LoanCards";
 import { PageHero } from "@/components/blocks/PageHero";
 import { ProcessTimeline } from "@/components/blocks/ProcessTimeline";
 import { RelatedCalculators } from "@/components/blocks/RelatedCalculators";
-import { ButtonArrow, ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { loansPage } from "@/content/loans";
 
 export const metadata: Metadata = pageMetadata({
@@ -30,7 +30,7 @@ export default function LoansPage() {
           <strong className="block font-semibold">{site.loansMenuAside.title}</strong>
           <span className="block text-muted">{site.loansMenuAside.text}</span>
           <ButtonLink href={site.consultation.href} className="mt-4">
-            {site.consultation.label} <ButtonArrow />
+            {site.consultation.label}
           </ButtonLink>
         </div>
       </PageHero>

@@ -12,7 +12,7 @@ import type { ContactLinks } from "@/lib/contact";
 import { isActivePath } from "@/lib/nav";
 import { usePathname } from "next/navigation";
 import { ContactButton } from "./ContactButton";
-import { loanIcons } from "./menuIcons";
+import { calculatorIcons, loanIcons } from "./menuIcons";
 
 type MobileMenuProps = {
   open: boolean;
@@ -165,7 +165,7 @@ export function MobileMenu({ open, onClose, links }: MobileMenuProps) {
                 .map((calc) => (
                   <li key={calc.slug}>
                     <Link href={`/kalkulatori/${calc.slug}`} className={subLink}>
-                      <Icon name="calculator" className="size-5 text-sea" />
+                      <Icon name={calculatorIcons[calc.slug]} className="size-5 text-sea" />
                       {calc.name}
                     </Link>
                   </li>

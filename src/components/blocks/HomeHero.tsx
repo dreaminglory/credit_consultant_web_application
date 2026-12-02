@@ -1,8 +1,10 @@
 import { site } from "@/config/site";
 import { hero } from "@/content/home";
-import { ButtonArrow, ButtonLink } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
+import { ChristmasHat } from "@/components/ui/ChristmasHat";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
 import { Mesh } from "@/components/ui/Mesh";
 import { Picture } from "@/components/ui/Picture";
@@ -17,7 +19,8 @@ const delay = (ms: number) => ({ "--enter-delay": `${ms}ms` }) as React.CSSPrope
  */
 export function HomeHero() {
   return (
-    <Section className="-mt-[96px] pt-[156px] pb-24 md:pb-28">
+    // overflow-x-clip: the seasonal hat may reach past the screen edge; never a sideways scroll.
+    <Section className="-mt-[96px] overflow-x-clip pt-[156px] pb-24 md:pb-28">
       <Mesh />
       <Container className="grid items-end gap-12 md:grid-cols-[1.25fr_0.75fr]">
         <div>
@@ -29,7 +32,7 @@ export function HomeHero() {
           </p>
           <div className="enter mt-8 flex flex-wrap gap-3" style={delay(260)}>
             <ButtonLink href={hero.primaryCta.href} variant="dark">
-              {hero.primaryCta.label} <ButtonArrow />
+              {hero.primaryCta.label}
             </ButtonLink>
             <ButtonLink href={hero.secondaryCta.href} variant="line">
               {hero.secondaryCta.label}
@@ -48,9 +51,11 @@ export function HomeHero() {
         </div>
 
         <GlassCard
-          className="enter w-full max-w-[420px] p-3.5 md:justify-self-end"
+          className="enter relative w-full max-w-[420px] p-3.5 md:justify-self-end"
           style={delay(200)}
         >
+          {/* Sits on the top-right corner, tilted, half off the card (seasonal, 1 Dec – 6 Jan). */}
+          <ChristmasHat className="-top-10 -right-3 w-20 rotate-[22deg] sm:w-24 md:-top-12 md:-right-4 xl:-top-14 xl:-right-10 xl:w-28" />
           <Picture
             name="desislava-teal-suit"
             alt={`${site.person.name}, ${site.person.role.toLowerCase()}`}
@@ -68,8 +73,17 @@ export function HomeHero() {
               </p>
               <Label className="mt-1.5 text-muted opacity-100">{site.person.role}</Label>
             </div>
-            <RoundLink href="/#za-men" tone="dark" size="xs" label="Научете повече за мен">
-              →
+            <RoundLink
+              href="/#za-men"
+              tone="brand"
+              size="md"
+              label="Научете повече за мен"
+              className="group"
+            >
+              <Icon
+                name="arrow"
+                className="size-5 transition-transform duration-150 ease-out-soft group-hover:translate-x-0.5"
+              />
             </RoundLink>
           </div>
         </GlassCard>

@@ -15,7 +15,7 @@ export function MobileBar() {
       <ContactButton href={links.tel} size="bar">
         Обаждане
       </ContactButton>
-      <ContactButton href={links.viber} size="bar">
+      <ContactButton href={links.viber} size="bar" variant="viber">
         Viber
       </ContactButton>
       <Link href={site.consultation.href} className={buttonClasses("dark", undefined, "bar")}>
