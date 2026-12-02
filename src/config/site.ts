@@ -112,8 +112,7 @@ export const site = {
     disclosure:
       "Десислава Арабаджиева · кредитен консултант към CreditMall — кредитен посредник, вписан в регистъра на БНБ под № BCI000104.",
     /** Follows the disclosure in the FAQ and on the Terms page, so both read the same (CR-6). */
-    registryNote:
-      "Вписването може да се провери в публичния регистър на БНБ.",
+    registryNote: "Вписването може да се провери в публичния регистър на БНБ.",
     /** Her address as provider and data controller (ЗЕТ чл. 4, GDPR чл. 13). */
     address: "Пловдив, бул. „Христо Ботев“ 92, Център, 4000" as MaybePending,
     /** How long request data is kept when no contract follows (LC-1); confirmed by the owner. */
@@ -169,6 +168,25 @@ export const site = {
       opens: "09:00",
       closes: "19:00",
     },
+    /**
+     * Fixed official holidays ("MM-DD"), Labour Code art. 154(1), checked 2026-12-02. Easter
+     * (Good Friday to Easter Monday) and the weekday that replaces a holiday falling on a
+     * weekend are calculated in `src/lib/holidays.ts`. The status shows "out of hours" on them.
+     */
+    publicHolidays: [
+      "01-01",
+      "03-03",
+      "05-01",
+      "05-06",
+      "05-24",
+      "09-06",
+      "09-22",
+      "12-24",
+      "12-25",
+      "12-26",
+    ],
+    /** One-off days off the government declares (bridge days), as "YYYY-MM-DD". */
+    extraDaysOff: [] as string[],
   },
 
   loans: [

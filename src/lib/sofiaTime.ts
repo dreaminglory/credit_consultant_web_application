@@ -7,6 +7,7 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 const parts = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Sofia",
+  year: "numeric",
   month: "numeric",
   day: "numeric",
   weekday: "long",
@@ -16,6 +17,7 @@ const parts = new Intl.DateTimeFormat("en-GB", {
 });
 
 export type SofiaMoment = {
+  year: number;
   month: number;
   day: number;
   /** 0 = Sunday … 6 = Saturday. */
@@ -28,6 +30,7 @@ export function sofiaMoment(date: Date): SofiaMoment {
   const get = (type: Intl.DateTimeFormatPartTypes) =>
     parts.formatToParts(date).find((p) => p.type === type)?.value ?? "";
   return {
+    year: Number(get("year")),
     month: Number(get("month")),
     day: Number(get("day")),
     weekday: WEEKDAYS.indexOf(get("weekday")),
@@ -70,18 +73,36 @@ const toMinutes = (hhmm: string) => {
   return h * 60 + m;
 };
 
-/** Is it working hours in Sofia now, and if not, when do they start next? */
-export function availability(date: Date, hours: OpeningHours): Availability {
+/**
+ * Is it working hours in Sofia now, and if not, when do they start next? `isDayOff` gets each
+ * calendar day as "YYYY-MM-DD" and marks public holidays (see `dayOffChecker` in holidays.ts).
+ */
+export function availability(
+  date: Date,
+  hours: OpeningHours,
+  isDayOff: (day: string) => boolean = () => false,
+): Availability {
   const now = sofiaMoment(date);
   const openDays = hours.days.map((d) => WEEKDAYS.indexOf(d));
   const opens = toMinutes(hours.opens);
   const closes = toMinutes(hours.closes);
-  const isOpenDay = openDays.includes(now.weekday);
-  if (isOpenDay && now.minutes >= opens && now.minutes < closes) return { open: true };
 
-  for (let offset = 0; offset <= 7; offset++) {
-    const weekday = (now.weekday + offset) % 7;
-    if (!openDays.includes(weekday)) continue;
+  /** The Sofia calendar day `offset` days from today, and whether she works on it. */
+  const day = (offset: number) => {
+    const d = new Date(Date.UTC(now.year, now.month - 1, now.day + offset));
+    const weekday = d.getUTCDay();
+    return {
+      weekday,
+      works: openDays.includes(weekday) && !isDayOff(d.toISOString().slice(0, 10)),
+    };
+  };
+
+  if (day(0).works && now.minutes >= opens && now.minutes < closes) return { open: true };
+
+  // Two weeks covers Easter or Christmas next to a weekend.
+  for (let offset = 0; offset <= 14; offset++) {
+    const { weekday, works } = day(offset);
+    if (!works) continue;
     if (offset === 0 && now.minutes >= opens) continue;
     return {
       open: false,

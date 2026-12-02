@@ -22,7 +22,7 @@ export const leadSection = {
  */
 export const availabilityCopy = {
   open: "На линия съм сега",
-  openHint: "Обадете се или оставете заявка.",
+  openHint: "Обадете се или оставете заявка",
   closed: "Извън работно време съм",
   /** Followed by when: "днес след 09:00", "утре след 09:00", "в понеделник след 09:00". */
   closedHint: "Оставете заявка — ще ви се обадя",

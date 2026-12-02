@@ -1,19 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { site } from "@/config/site";
 import { availabilityCopy as copy } from "@/content/lead";
 import { cn } from "@/lib/cn";
-import { availability } from "@/lib/sofiaTime";
-
-/** Re-renders once a minute so the status flips at opening and closing time. */
-const subscribe = (onChange: () => void) => {
-  const timer = window.setInterval(onChange, 60_000);
-  return () => window.clearInterval(timer);
-};
-/** The current minute: a stable snapshot between ticks. */
-const currentMinute = () => Math.floor(Date.now() / 60_000);
-const onServer = () => null;
+import { useAvailability } from "./useAvailability";
 
 type AvailabilityStatusProps = { tone?: "light" | "dark"; className?: string };
 
@@ -23,9 +12,7 @@ type AvailabilityStatusProps = { tone?: "light" | "dark"; className?: string };
  * height, so nothing shifts when it appears.
  */
 export function AvailabilityStatus({ tone = "light", className }: AvailabilityStatusProps) {
-  const minute = useSyncExternalStore(subscribe, currentMinute, onServer);
-  const now =
-    minute === null ? null : availability(new Date(minute * 60_000), site.office.openingHours);
+  const now = useAvailability();
 
   let title = "";
   let hint = "";
@@ -39,7 +26,7 @@ export function AvailabilityStatus({ tone = "light", className }: AvailabilitySt
         ? copy.tomorrow
         : copy.onDay[now.nextWeekday];
     title = copy.closed;
-    hint = `${copy.closedHint} ${when} ${copy.after} ${now.opens}.`;
+    hint = `${copy.closedHint} ${when} ${copy.after} ${now.opens}`;
   }
 
   return (

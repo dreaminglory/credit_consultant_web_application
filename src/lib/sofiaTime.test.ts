@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { site } from "@/config/site";
+import { dayOffChecker } from "./holidays";
 import { availability, isInDayRange, sofiaMoment } from "./sofiaTime";
 
 const hours = {
@@ -11,6 +13,7 @@ describe("sofiaMoment", () => {
   it("converts UTC to Sofia time (UTC+2 in winter)", () => {
     // Wednesday 2 Dec 2026, 08:30 UTC = 10:30 in Sofia
     expect(sofiaMoment(new Date("2026-12-02T08:30:00Z"))).toEqual({
+      year: 2026,
       month: 12,
       day: 2,
       weekday: 3,
@@ -20,7 +23,11 @@ describe("sofiaMoment", () => {
 
   it("rolls over to the next day in Sofia before UTC does", () => {
     // 31 Dec 23:30 UTC = 1 Jan 01:30 in Sofia
-    expect(sofiaMoment(new Date("2026-12-31T23:30:00Z"))).toMatchObject({ month: 1, day: 1 });
+    expect(sofiaMoment(new Date("2026-12-31T23:30:00Z"))).toMatchObject({
+      year: 2027,
+      month: 1,
+      day: 1,
+    });
   });
 });
 
@@ -75,6 +82,35 @@ describe("availability", () => {
       nextIsToday: false,
       nextIsTomorrow: false,
       nextWeekday: 1,
+    });
+  });
+
+  describe("with public holidays", () => {
+    const isDayOff = dayOffChecker(site.office.publicHolidays);
+
+    it("is closed on a weekday holiday during working hours", () => {
+      // Thu 24 Dec 2026, 12:00 Sofia → next working day is Tue 29 Dec (28th replaces Sat 26th)
+      expect(availability(new Date("2026-12-24T10:00:00Z"), hours, isDayOff)).toEqual({
+        open: false,
+        nextWeekday: 2,
+        nextIsToday: false,
+        nextIsTomorrow: false,
+        opens: "09:00",
+      });
+    });
+
+    it("the day before a holiday points past it", () => {
+      // Wed 23 Dec 2026, 20:00 Sofia → not "tomorrow"
+      expect(availability(new Date("2026-12-23T18:00:00Z"), hours, isDayOff)).toMatchObject({
+        nextIsTomorrow: false,
+        nextWeekday: 2,
+      });
+    });
+
+    it("an ordinary weekday stays open", () => {
+      expect(availability(new Date("2026-12-02T08:30:00Z"), hours, isDayOff)).toEqual({
+        open: true,
+      });
     });
   });
 
