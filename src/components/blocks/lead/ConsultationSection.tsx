@@ -31,12 +31,7 @@ export function ConsultationSection({ product, showContacts = true }: Consultati
             {leadSection.badge}
           </p>
           <AvailabilityStatus tone="dark" className="mt-10" />
-          {showContacts && (
-            <>
-              <p className="mt-6 text-[15px] text-haze">{leadSection.contactsLabel}</p>
-              <ContactActions variant="line-light" className="mt-3" />
-            </>
-          )}
+          {showContacts && <ContactActions variant="line-light" className="mt-6" />}
         </div>
         <LeadCard id={leadSection.formAnchor} variant="compact" product={product} />
       </Container>

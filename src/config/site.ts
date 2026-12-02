@@ -153,7 +153,7 @@ export const site = {
     phone: "0898 354 495" as MaybePending,
     /** E.164 without spaces, used for tel:, Viber and WhatsApp links. */
     phoneE164: "+359898354495" as MaybePending,
-    email: "desi.arabadzhieva@gmail.com" as MaybePending,
+    email: "desi.arabadzhieva@creditmall.bg" as MaybePending,
     viber: true,
     whatsapp: true,
   },
