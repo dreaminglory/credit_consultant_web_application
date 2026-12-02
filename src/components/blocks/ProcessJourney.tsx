@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ButtonLink, ButtonArrow } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Label } from "@/components/ui/Label";
 import { PillTabs, pillTabId } from "@/components/ui/PillTabs";
@@ -175,7 +175,7 @@ export function ProcessJourney({ variants }: { variants: ProcessVariant[] }) {
           <p className="mt-3 max-w-[56ch] text-sm text-haze">{processSection.totalNote}</p>
         </div>
         <ButtonLink href={site.consultation.href} variant="gold" className="justify-self-start">
-          {site.consultation.label} <ButtonArrow />
+          {site.consultation.label}
         </ButtonLink>
       </Reveal>
     </div>

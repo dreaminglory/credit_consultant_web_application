@@ -3,7 +3,8 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /** Visual variants from mockup v2. */
-export type ButtonVariant = "dark" | "line" | "line-light" | "gold" | "light" | "pending";
+export type ButtonVariant =
+  "dark" | "line" | "line-light" | "gold" | "light" | "viber" | "whatsapp" | "pending";
 
 /**
  * Sizes are mutually exclusive. `cn` does not merge conflicting utilities, so never override
@@ -19,7 +20,7 @@ const sizes: Record<ButtonSize, string> = {
 
 const base =
   "group inline-flex items-center justify-center rounded-full font-body font-semibold no-underline whitespace-nowrap " +
-  "transition-[transform,background-color,color] duration-150 ease-out-soft hover:-translate-y-px active:translate-y-0 " +
+  "transition-[transform,background-color,color,box-shadow] duration-150 ease-out-soft hover:-translate-y-px active:translate-y-0 " +
   "disabled:pointer-events-none disabled:opacity-60";
 
 const variants: Record<ButtonVariant, string> = {
@@ -30,6 +31,12 @@ const variants: Record<ButtonVariant, string> = {
     "bg-transparent text-white shadow-[inset_0_0_0_2px_rgb(255_255_255/0.6)] hover:bg-white hover:text-ink",
   gold: "bg-gold text-ink hover:bg-[color-mix(in_oklab,var(--color-gold),white_12%)]",
   light: "bg-white text-ink hover:bg-sand",
+  /** Brand-coloured messenger buttons with a glow and a light sweep on hover (btn-shine). */
+  viber:
+    "btn-shine bg-viber text-white shadow-[0_6px_18px_-8px_var(--color-viber)] hover:bg-viber-deep hover:shadow-[0_12px_28px_-8px_var(--color-viber)]",
+  /** Ink text: white on WhatsApp green fails AA contrast. */
+  whatsapp:
+    "btn-shine bg-whatsapp text-ink shadow-[0_6px_18px_-8px_var(--color-whatsapp)] hover:bg-whatsapp-bright hover:shadow-[0_12px_28px_-8px_var(--color-whatsapp)]",
   /** Marks a button whose target is an open owner item (A-6); never ships (check:content). */
   pending:
     "cursor-not-allowed border-2 border-dashed border-gold bg-gold/10 text-inherit hover:translate-y-0",

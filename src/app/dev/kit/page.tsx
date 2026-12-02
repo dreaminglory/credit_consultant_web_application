@@ -83,7 +83,7 @@ export default function KitPage() {
             <Label>Бутони</Label>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <ButtonLink href="/" variant="dark">
-                Безплатна консултация <ButtonArrow />
+                Безплатна консултация
               </ButtonLink>
               <ButtonLink href="/" variant="line">
                 Изчислете вноската
@@ -115,7 +115,7 @@ export default function KitPage() {
           </GlassCard>
           <div className="flex flex-wrap items-center gap-3">
             <ButtonLink href="/" variant="gold">
-              Безплатна консултация <ButtonArrow />
+              Безплатна консултация
             </ButtonLink>
             <ButtonLink href="/" variant="light">
               Обадете се

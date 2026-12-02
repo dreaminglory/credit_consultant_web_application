@@ -2,7 +2,7 @@ import Link from "next/link";
 import { site } from "@/config/site";
 import { buttonClasses } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { loanIcons } from "./menuIcons";
+import { calculatorIcons, loanIcons } from "./menuIcons";
 
 const tile = (padding: string) =>
   `flex gap-4 rounded-tile ${padding} no-underline transition-[background-color,translate] duration-150 ease-out-soft hover:-translate-y-px hover:bg-ink/5 focus-visible:bg-ink/5`;
@@ -71,7 +71,7 @@ export function CalculatorsPanel() {
                 data-menu-item="calculators"
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sand text-petrol">
-                  <Icon name="calculator" />
+                  <Icon name={calculatorIcons[calc.slug]} />
                 </span>
                 <span>
                   <span className="block font-semibold">{calc.name}</span>

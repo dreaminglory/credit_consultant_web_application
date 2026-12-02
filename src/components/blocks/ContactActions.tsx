@@ -23,10 +23,11 @@ export function ContactActions({ variant = "line", className }: ContactActionsPr
         <Icon name="phone" className="size-[18px]" />
         Обадете се
       </ContactButton>
-      <ContactButton href={links.viber} variant={variant}>
+      {/* Messengers always wear their brand colours, whatever the section's variant. */}
+      <ContactButton href={links.viber} variant="viber">
         Viber
       </ContactButton>
-      <ContactButton href={links.whatsapp} variant={variant}>
+      <ContactButton href={links.whatsapp} variant="whatsapp">
         WhatsApp
       </ContactButton>
     </div>

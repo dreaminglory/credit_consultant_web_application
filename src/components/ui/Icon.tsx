@@ -3,10 +3,39 @@ import { cn } from "@/lib/cn";
 
 /** Line icons (24 px grid, 1.75 stroke) drawn for this site; no icon library (dependency rule). */
 const paths = {
-  home: "M4 11.5 12 5l8 6.5M6.5 10v9h11v-9M10 19v-5h4v5",
-  refresh: "M19 8a7.5 7.5 0 0 0-13.2-1.5M5 4v3.5h3.5M5 16a7.5 7.5 0 0 0 13.2 1.5M19 20v-3.5h-3.5",
-  briefcase: "M4 8.5h16v10H4zM9 8.5V6h6v2.5M4 13h16",
-  wallet: "M4 7.5h14.5v11H4zM4 7.5l12-3v3M15 13h3.5",
+  /** House with chimney and arched door (mortgages). */
+  home: "M3.5 11.2 12 4.2l8.5 7M16.5 7.4V5h2v4.1M5.5 9.6V20h13V9.6M10 20v-5.2a2 2 0 0 1 4 0V20",
+  /** Two opposing arrows: the loan moves from one bank to another (refinancing). */
+  refresh: "M4.5 8.5h14M15 5l3.5 3.5L15 12M19.5 15.5h-14M9 12l-3.5 3.5L9 19",
+  /** Rounded briefcase with handle and clasp (business loans). */
+  briefcase:
+    "M5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18v-8A1.5 1.5 0 0 1 5 8.5zM9 8.5v-2A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5v2M3.5 13.5h7M13.5 13.5h7M10.5 12.2h3v2.6h-3z",
+  /** Wallet with flap and card pocket (consumer loans). */
+  wallet:
+    "M5.5 7.5h12A1.5 1.5 0 0 1 19 9v2M19 15.5V18a1.5 1.5 0 0 1-1.5 1.5h-12a2 2 0 0 1-2-2v-10M3.5 7.5a2 2 0 0 1 2-2h10v2M14.5 11h6v4.5h-6a2.25 2.25 0 0 1 0-4.5zM16.8 13.25h.01",
+  /** Calendar with payment days (monthly payment calculator). */
+  calendar:
+    "M5 6h14a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 10h16M8.5 4v4M15.5 4v4M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 16.8h.01M12 16.8h.01",
+  /** Falling line (lower payment after refinancing). */
+  trendDown: "M4 7l5.5 5.5 3.5-3.5 7 7M20 11v5h-5",
+  /** Banknote (how much can I borrow on my income). */
+  banknote:
+    "M4.5 7h15A1 1 0 0 1 20.5 8v8a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM7 12h.01M17 12h.01",
+  /** Stack of coins (loan size from the payment). */
+  coins:
+    "M12 4.5c3.6 0 6.5 1.1 6.5 2.5S15.6 9.5 12 9.5 5.5 8.4 5.5 7 8.4 4.5 12 4.5zM5.5 7v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V7M5.5 12v5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-5",
+  /** Percent sign in a circle (what rate am I paying). */
+  percent:
+    "M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17zM9 15l6-6M9.5 8.7a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6zM14.5 13.7a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6z",
+  /** Receipt with a torn edge (full cost of the loan, ГПР). */
+  receipt: "M6 3.5h12v17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3zM9 8h6M9 11.5h6M9 15h3.5",
+  /** Public building with columns (municipal tax and fees on a purchase). */
+  landmark: "M3.5 9.5 12 4.5l8.5 5M5 9.5h14M6.5 9.5V17M10 9.5V17M14 9.5V17M17.5 9.5V17M4 19.5h16",
+  /** Notary stamp (notary fees). */
+  stamp:
+    "M12 4a2.5 2.5 0 0 0-1.5 4.5l-.5 3.5h4l-.5-3.5A2.5 2.5 0 0 0 12 4zM5 12h14v3.5H5zM6.5 19h11",
+  /** Key (cash needed to buy the property). */
+  key: "M8.5 10.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11.3 11.7 19 4M16 7l2.5 2.5M13.5 9.5l1.8 1.8",
   calculator:
     "M6.5 3.5h11v17h-11zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 18h.01M12 18h6",
   chevron: "m7 10 5 5 5-5",

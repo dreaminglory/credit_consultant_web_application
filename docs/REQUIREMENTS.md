@@ -128,6 +128,15 @@ Home**, not separate pages. Anchors: `/#za-men`, `/#proces`, `/#otzivi`, `/#kalk
 **Later (not v1):** `/blog` (SEO articles), 3D home-page element; standalone `/za-men`,
 `/otzivi`, `/vaprosi` pages if SEO data later shows a need.
 
+**Backlog (flagged 2026-12-02, needs owner input before building):**
+- **BL-V Intro video** — 30–60 s of Desislava introducing herself (About or hero). Needs the video.
+- **BL-R Google reviews** — rating badge + link to her Google Business Profile, next to the
+  testimonials. Needs the profile and real reviews; never invent a rating.
+- **BL-L Ad landing pages** — one focused page per campaign (mortgage, refinancing) with one goal
+  and a short form, for Meta / Google Ads traffic instead of the full Home.
+- **BL-G Guides / blog** — SEO guides (first home, refinancing, document checklists), see `/blog`
+  above.
+
 ### 3.2 Navigation (header)
 - **NAV-1** Keep the v2 header: floating frosted-glass pill, **sticky while scrolling**.
 - **NAV-2** Items, in order:
@@ -224,13 +233,14 @@ Home is the best page of the site and holds most of the content. Section order:
    secondary "Изчислете вноската" (→ `/#kalkulatori`), promise chips. Entrance animation.
 2. **Promise strip (B-05).**
 3. **Loan cards (B-06)** — 4 loans → loan pages.
-4. **About me (B-19) `#za-men`** — portraits, short story, how I work, real numbers (B-20, O-7).
-5. **Why a consultant / why me (B-11)** — split light/dark section.
-6. **Process timeline with durations (B-07) `#proces`** — full version with "Вие / Аз" (PR-5).
-7. **Bank logos (B-08).**
-8. **Testimonial carousel (B-10) `#otzivi`.**
-9. **Coverage (B-09).**
-10. **Calculator hub (B-23) `#kalkulatori`** — all 6 calculators as tabs.
+4. **Calculator hub (B-23) `#kalkulatori`** — calculators as tabs, sand background. Moved up
+   from after Coverage on 2026-12-02: the most engaging block belongs high on the page.
+5. **About me (B-19) `#za-men`** — portraits, short story, how I work, real numbers (B-20, O-7).
+6. **Why a consultant / why me (B-11)** — split light/dark section.
+7. **Process timeline with durations (B-07) `#proces`** — full version with "Вие / Аз" (PR-5).
+8. **Bank logos (B-08).**
+9. **Testimonial carousel (B-10) `#otzivi`.**
+10. **Coverage (B-09).**
 11. **FAQ by category (B-13) `#vaprosi`** — all categories.
 12. **Consultation form (B-17 compact) `#konsultacia`** + direct contact buttons.
 13. **Contact strip (B-24)** → `/kontakti`.

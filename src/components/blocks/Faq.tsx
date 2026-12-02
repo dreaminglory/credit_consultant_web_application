@@ -1,4 +1,3 @@
-import { ContactActions } from "@/components/blocks/ContactActions";
 import { FaqAccordion } from "@/components/blocks/FaqAccordion";
 import { Container } from "@/components/ui/Container";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -22,7 +21,6 @@ export function Faq({ categories = faqCategories }: { categories?: FaqCategory[]
             lead={faqSection.lead}
             titleClassName="text-[clamp(34px,4.4vw,60px)]"
           />
-          <ContactActions variant="line" className="mt-8" />
         </div>
         <FaqAccordion categories={categories} />
       </Container>

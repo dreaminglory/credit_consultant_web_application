@@ -17,6 +17,31 @@ export const leadSection = {
   noScript: "Формата има нужда от JavaScript. Обадете ми се или ми пишете във Viber или WhatsApp.",
 };
 
+/**
+ * Live availability next to the contact buttons (1b), from `site.office.openingHours`.
+ * No reply-time promise beyond "after opening time" until the owner confirms one.
+ */
+export const availabilityCopy = {
+  open: "На линия съм сега",
+  openHint: "Обадете се или оставете заявка.",
+  closed: "Извън работно време съм",
+  /** Followed by when: "днес след 09:00", "утре след 09:00", "в понеделник след 09:00". */
+  closedHint: "Оставете заявка — ще ви се обадя",
+  today: "днес",
+  tomorrow: "утре",
+  after: "след",
+  /** Index = weekday (0 = Sunday), with the right preposition for each. */
+  onDay: [
+    "в неделя",
+    "в понеделник",
+    "във вторник",
+    "в сряда",
+    "в четвъртък",
+    "в петък",
+    "в събота",
+  ],
+};
+
 export const leadForm = {
   product: "Какво ви трябва?",
   name: "Име",
@@ -33,6 +58,11 @@ export const leadForm = {
   emailHint: "Ще ви изпратя потвърждение, че съм получила заявката.",
   notes: "Пояснения (по желание)",
   notesPlaceholder: "Напр. имам кредит в … банка с лихва …",
+  /** Calculator hand-off (1a): shown above the form, sent at the start of the notes. */
+  handoff: "Изчислено в калкулатора",
+  handoffHint: "Ще го видя заедно със заявката ви.",
+  handoffRemove: "Премахни",
+  handoffNotes: "От калкулатора:",
   more: "Още подробности",
   moreHint: "град, сума, удобно време, имейл, пояснения",
   consentBefore: "Запознах се с ",

@@ -369,6 +369,11 @@ export const site = {
     thanksHref: "/blagodarim",
   },
 
+  /** Seasonal decorations; each shows only inside its "MM-DD" range (Europe/Sofia). */
+  seasonal: {
+    christmasHat: { from: "12-01", to: "01-06" },
+  },
+
   /** Primary call to action, used by header, mobile bar, footer (NAV-2). */
   consultation: {
     label: "Безплатна консултация",
