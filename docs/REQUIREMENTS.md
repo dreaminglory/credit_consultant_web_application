@@ -359,7 +359,10 @@ All amounts in EUR, live results, disclaimer ("ориентировъчно, н�
 
 ### 5.8 Tracking
 - **FR-28** Meta Pixel and Google Ads conversion tracking **only after cookie consent**;
-  conversion = `/blagodarim` view.
+  conversion = `/blagodarim` view. Phone, Viber and WhatsApp link clicks count as a second
+  conversion ("Contact" for Meta; Google Ads action `NEXT_PUBLIC_GOOGLE_ADS_CONTACT_LABEL`), channel
+  only. When consent comes on a later page than the ad's landing page, the stored `gclid` /
+  `fbclid` (FR-5) is written into `_gcl_aw` / `_fbc` before the scripts load (added 2026-12-05).
 - **FR-29** Privacy-friendly analytics (Cloudflare Web Analytics).
 
 ## 6. Content requirements

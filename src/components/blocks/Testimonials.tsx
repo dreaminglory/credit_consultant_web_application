@@ -8,6 +8,8 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { site, type LoanSlug } from "@/config/site";
 import { testimonials, testimonialsSection, type Testimonial } from "@/content/testimonials";
 
+const photoSizes = "(min-width: 768px) 440px, 88vw";
+
 const slideShell = "grid h-full overflow-hidden bg-white/70 md:h-[460px] md:grid-cols-[5fr_7fr]";
 
 function RealSlide({ item }: { item: Testimonial }) {
@@ -16,8 +18,22 @@ function RealSlide({ item }: { item: Testimonial }) {
   const about = loan?.name ?? "";
   return (
     <GlassCard className={slideShell}>
-      <div className="relative min-h-[280px] md:min-h-[420px]">
-        <Picture {...item.photo} fill sizes="(min-width: 768px) 440px, 88vw" />
+      <div className="relative min-h-[280px] overflow-hidden md:min-h-[420px]">
+        {item.showWholePhoto ? (
+          <>
+            {/* Blurred copy fills the space around the uncropped photo; same files, so no extra download. */}
+            <Picture
+              {...item.photo}
+              alt=""
+              fill
+              sizes={photoSizes}
+              className="scale-110 opacity-60 blur-xl"
+            />
+            <Picture {...item.photo} fill contain sizes={photoSizes} />
+          </>
+        ) : (
+          <Picture {...item.photo} fill sizes={photoSizes} />
+        )}
       </div>
       <figure className="flex flex-col justify-between gap-8 p-7 md:p-9">
         <blockquote className="font-head text-ink text-[clamp(16px,1.45vw,19px)] leading-snug font-bold tracking-[-0.02em]">

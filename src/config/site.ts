@@ -145,6 +145,7 @@ export const site = {
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || undefined,
     googleAdsId: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || undefined,
     googleAdsConversionLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL || undefined,
+    googleAdsContactLabel: process.env.NEXT_PUBLIC_GOOGLE_ADS_CONTACT_LABEL || undefined,
     cfBeaconToken: process.env.NEXT_PUBLIC_CF_BEACON_TOKEN || undefined,
   },
 

@@ -1,6 +1,10 @@
+import { ATTRIBUTION_KEY, readStoredSource } from "@/lib/lead/attribution";
 import {
+  clickIdCookies,
   consentModeState,
+  contactConversionTarget,
   conversionTarget,
+  type ContactChannel,
   isMarketingCookie,
   pageLocation,
   type TrackingIds,
@@ -73,10 +77,32 @@ function initMeta(pixelId: string) {
   fbq("track", "PageView");
 }
 
+/**
+ * Hands the session's stored ad click IDs to the platforms' cookies when the visitor accepted
+ * on a page without them in the address (FR-5). Must run before the scripts load.
+ */
+function restoreClickIds() {
+  try {
+    const stored = readStoredSource(sessionStorage.getItem(ATTRIBUTION_KEY));
+    if (!stored) return;
+    const cookies = clickIdCookies(stored, {
+      search: window.location.search,
+      cookies: document.cookie,
+      hostname: window.location.hostname,
+      secure: window.location.protocol === "https:",
+      now: new Date(),
+    });
+    for (const cookie of cookies) document.cookie = cookie;
+  } catch {
+    // Storage blocked: the platforms fall back to the address bar alone.
+  }
+}
+
 /** Loads the configured scripts once per page load and flushes queued events. */
 export function startMarketing(config: TrackingIds) {
   if (ids) return;
   ids = config;
+  restoreClickIds();
   if (config.googleAdsId) initGoogle(config.googleAdsId);
   if (config.metaPixelId) initMeta(config.metaPixelId);
   queue.splice(0).forEach((run) => run());
@@ -102,6 +128,17 @@ export function trackLead() {
     if (target) window.gtag?.("event", "conversion", { send_to: target });
     window.fbq?.("track", "Lead");
   });
+}
+
+/**
+ * Phone, Viber or WhatsApp link click, as a "Contact" conversion (FR-28). Only once the scripts
+ * run: a click before consent is not sent later. Sends the channel only, never the number.
+ */
+export function trackContact(channel: ContactChannel) {
+  if (!ids) return;
+  const target = contactConversionTarget(ids);
+  if (target) window.gtag?.("event", "conversion", { send_to: target });
+  window.fbq?.("track", "Contact", { content_category: channel });
 }
 
 /** Withdrawal: removes the first-party ad cookies on this host and its parent domain. */

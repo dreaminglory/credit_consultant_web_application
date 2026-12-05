@@ -3,14 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { site } from "@/config/site";
-import { hasMarketingIds } from "@/lib/tracking";
+import { contactChannel, hasMarketingIds } from "@/lib/tracking";
 import { useConsent } from "./ConsentProvider";
-import { clearMarketingCookies, startMarketing, trackPageView } from "./tracker";
+import { clearMarketingCookies, startMarketing, trackContact, trackPageView } from "./tracker";
 
 /**
  * Starts Meta Pixel / Google Ads only after marketing consent (FR-28, BM-8) and only when IDs
  * are configured. Withdrawing consent clears their cookies and reloads the page, so scripts that
- * already ran are gone too. Renders nothing.
+ * already ran are gone too. Also counts phone, Viber and WhatsApp clicks as contacts. Renders
+ * nothing.
  */
 export function MarketingScripts() {
   const { consent } = useConsent();
@@ -39,6 +40,18 @@ export function MarketingScripts() {
     started.current = pathname;
     trackPageView(pathname);
   }, [pathname]);
+
+  // Contact-link clicks anywhere on the page (header, mobile bar, contact page…). trackContact
+  // ignores clicks until the scripts have started, i.e. without consent nothing is sent.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      const channel = link && contactChannel(link.getAttribute("href") ?? "");
+      if (channel) trackContact(channel);
+    };
+    document.addEventListener("click", onClick, { capture: true });
+    return () => document.removeEventListener("click", onClick, { capture: true });
+  }, []);
 
   return null;
 }
