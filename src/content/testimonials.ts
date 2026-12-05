@@ -24,11 +24,42 @@ export type Testimonial = {
   year?: number;
   /** Photo of the consultant with the client, from the image pipeline (A-8). */
   photo: { name: string; alt: string; width: number; height: number };
+  /** Show the whole photo instead of cropping it (wide group shots), over a blurred copy. */
+  showWholePhoto?: boolean;
 };
 
 const photoAlt = "Десислава Арабаджиева със свои клиенти";
 
 export const testimonials: Testimonial[] = [
+  // klient-9 … klient-11: supplied by the owner on 2026-12-05, shown first at her request.
+  {
+    id: "klient-9",
+    product: "ipotechni",
+    quote:
+      "Искам да благодаря специално на Деси Арабджиева за изключителният професионализъм и безкомпромисно съдействие в целия процес по кандидатстване за ипотечен кредит от начало до край - с внимание към най-дребният детайл, прозрачност, комуникация, отзивчивост! С нейна помощ всичко се случи бързо, леко и безпроблемно. Благодаря от сърце! Препоръчвам с две ръце!",
+    city: "Пловдив",
+    year: 2026,
+    photo: { name: "client-9", alt: photoAlt, width: 1199, height: 732 },
+    showWholePhoto: true,
+  },
+  {
+    id: "klient-10",
+    product: "ipotechni",
+    quote:
+      "Благодарим за помощта и съдействието, което ни оказа. Искрено го оценяваме и определено ако някой от нашето обкръжение има нужда от такъв тип услуги, ще те препоръчаме горещо! Въпреки сложността в нашия случай успяхме да се сдобием с мечтания имот!",
+    city: "Пловдив",
+    year: 2026,
+    photo: { name: "client-10", alt: photoAlt, width: 1800, height: 1350 },
+  },
+  {
+    id: "klient-11",
+    product: "ipotechni",
+    quote:
+      "Деси е топ! Няма аналог на пазара. От началото до самия финал на сделката пълно съдействие от всяко естество. Нямах грижи и притеснения през целия процес.",
+    city: "Пловдив",
+    year: 2026,
+    photo: { name: "client-11", alt: photoAlt, width: 572, height: 761 },
+  },
   {
     id: "klient-1",
     product: "ipotechni",

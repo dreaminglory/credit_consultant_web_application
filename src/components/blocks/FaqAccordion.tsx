@@ -105,7 +105,7 @@ export function FaqAccordion({ categories }: { categories: FaqCategory[] }) {
                     +
                   </span>
                 </summary>
-                <p className="pr-12 pb-6 text-muted">
+                <p className="pr-12 pb-6 whitespace-pre-line text-muted">
                   <Value value={item.answer} />
                 </p>
               </details>

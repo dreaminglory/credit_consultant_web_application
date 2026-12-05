@@ -32,7 +32,7 @@ export const cookieCategories: Record<
   },
   marketing: {
     title: "Маркетинг",
-    text: "Meta Pixel и Google Ads — показват ми кои реклами водят до запитване, за да не харча бюджет за ненужни реклами.",
+    text: "Meta Pixel и Google Ads — показват ми кои реклами водят до запитване или обаждане, за да не харча бюджет за ненужни реклами.",
   },
   media: {
     title: "Външно съдържание",
@@ -71,7 +71,7 @@ export const cookies: readonly CookieEntry[] = [
     provider: "Meta Platforms Ireland",
     category: "marketing",
     purpose:
-      "Meta Pixel — отчита посещения и изпратени запитвания от реклами във Facebook и Instagram.",
+      "Meta Pixel — отчита посещения, изпратени запитвания и натискания на бутоните за телефон, Viber и WhatsApp след реклама във Facebook и Instagram. Ако приемете бисквитките на друга страница, а не на тази, на която ви отведе рекламата, сайтът записва в _fbc запазения идентификатор на рекламното кликване.",
     duration: "90 дни",
     kind: "cookie",
   },
@@ -79,7 +79,8 @@ export const cookies: readonly CookieEntry[] = [
     name: "_gcl_au, _gcl_aw",
     provider: "Google Ireland",
     category: "marketing",
-    purpose: "Google Ads — отчита дали посещението от реклама в Google е завършило със запитване.",
+    purpose:
+      "Google Ads — отчита дали посещението от реклама в Google е завършило със запитване или с натискане на бутона за телефон, Viber или WhatsApp. Ако приемете бисквитките на друга страница, а не на тази, на която ви отведе рекламата, сайтът записва в _gcl_aw запазения идентификатор на рекламното кликване.",
     duration: "90 дни",
     kind: "cookie",
   },

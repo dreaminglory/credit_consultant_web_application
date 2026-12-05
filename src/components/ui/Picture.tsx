@@ -15,6 +15,8 @@ type PictureProps = {
   priority?: boolean;
   /** Fills a positioned parent and crops to it, instead of following the image's own ratio. */
   fill?: boolean;
+  /** With fill: show the whole image (letterboxed) instead of cropping it. */
+  contain?: boolean;
   className?: string;
 };
 
@@ -27,6 +29,7 @@ export function Picture({
   sizes,
   priority,
   fill,
+  contain,
   className,
 }: PictureProps) {
   const srcSet = (ext: string) => WIDTHS.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(", ");
@@ -45,7 +48,10 @@ export function Picture({
         decoding="async"
         className={cn(
           fill
-            ? "absolute inset-0 size-full object-cover object-[50%_35%]"
+            ? cn(
+                "absolute inset-0 size-full",
+                contain ? "object-contain" : "object-cover object-[50%_35%]",
+              )
             : "h-auto w-full object-cover",
           className,
         )}

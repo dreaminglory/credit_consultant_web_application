@@ -26,6 +26,10 @@ const clients = [
   "viber_image_2026-10-20_19-38-53-095.jpg",
   "viber_image_2026-10-20_19-38-52-990.jpg",
   "viber_image_2026-10-20_19-38-52-963.jpg",
+  // Added 2026-12-05 (owner supplied in chat); shown first in the carousel.
+  "client-2026-12-a.webp",
+  "client-2026-12-b.webp",
+  "client-2026-12-c.webp",
 ];
 
 // Bank logos (BL-3). `recolor` replaces white fills for files supplied only in a white variant.
